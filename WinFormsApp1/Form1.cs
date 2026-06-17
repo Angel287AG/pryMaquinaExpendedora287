@@ -24,36 +24,34 @@ namespace WinFormsApp1
             Producto p = cmbProductos.SelectedItem as Producto;
             lblPrecio.Text = $"Precio: ${p.precio}";
             lblStock.Text = $"Stock: {p.inventario}";
-            // 👇 AGREGA ESTA LÍNEA AQUÍ
+      
             LlenarListViewProductos();
         }
 
         private void LlenarListViewProductos()
         {
-            // 👇 ESTA ES LA LÍNEA MÁGICA QUE FALTA
-            // Fuerza al ListView a comportarse como una tabla/cuadrícula
+           
             listView1.View = View.Details;
 
-            // 1. Limpiar datos y columnas previas
+         
             listView1.Clear();
             listView1.Items.Clear();
 
-            // 2. Crear las columnas principales (Títulos de arriba)
             listView1.Columns.Add("Nombre del Producto", 150);
             listView1.Columns.Add("Precio Unitario", 100);
             listView1.Columns.Add("Inventario", 100);
 
-            // 3. Recorrer la lista y meter las filas hacia abajo
+        
             foreach (Producto p in snacks)
             {
-                // El primer dato crea la fila (columna 1 hacia abajo)
+   
                 ListViewItem fila = new ListViewItem(p.nombre);
 
-                // Los siguientes datos se expanden a los lados (columnas 2 y 3)
+             
                 fila.SubItems.Add($"${p.precio}");
                 fila.SubItems.Add(p.inventario.ToString());
 
-                // Agregamos la fila terminada al control
+             
                 listView1.Items.Add(fila);
             }
         }
